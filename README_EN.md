@@ -51,11 +51,11 @@ Or install directly from the Release `.whl`:
 
 ```powershell
 # Full desktop workbench (auto-installs PyQt6)
-pip install "tiny1b_sdk-0.1.1-py3-none-any.whl[gui]"
+pip install "tiny1b_sdk-0.1.2-py3-none-any.whl[gui]"
 tiny1b-workbench
 
 # SDK only (no GUI, NumPy only)
-pip install tiny1b_sdk-0.1.1-py3-none-any.whl
+pip install tiny1b_sdk-0.1.2-py3-none-any.whl
 ```
 
 From source for the SDK alone: `pip install -e .`.

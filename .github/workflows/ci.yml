@@ -22,9 +22,11 @@ jobs:
           python-version: ${{ matrix.python-version }}
 
       - name: Install dependencies
+        shell: pwsh
         run: |
+          $PSNativeCommandUseErrorActionPreference = $true
           python -m pip install --upgrade pip
-          pip install -e ".[gui,dev]"
+          python -m pip install -e ".[gui,dev]"
 
       - name: Run offline unit tests
         env:
@@ -32,4 +34,4 @@ jobs:
         run: python -m unittest discover -s tests -p "test_*.py" -v
 
       - name: Build package
-        run: python -m build --no-isolation
+        run: python -m build

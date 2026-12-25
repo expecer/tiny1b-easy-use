@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.1.2 (2026-12-25)
+
+### 修复
+- 修复 `pyproject.toml` 中 `classifiers` 误落入 `[project.urls]` 分节导致的安装包构建失败问题。
+- 强化 GitHub Actions `ci.yml` 与 `release.yml` 的 PowerShell 错误传递（`$PSNativeCommandUseErrorActionPreference = $true`），合并安装命令避免失败被后续命令掩盖，并使用隔离构建 `python -m build`。
+
 ## v0.1.1 (2026-12-25)
 
 ### 新增与改进

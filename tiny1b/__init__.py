@@ -10,6 +10,6 @@ from .compressed import CompressedRecorder, CompressedSequence
 from .frames import (Frame, FrameState, Point, Recorder, Sequence, decode_frame,
                      FRAME as FRAME_BYTES, H as HEIGHT, W as WIDTH)
 
-__version__ = '0.1.1'
+__version__ = '0.1.2'
 __all__ = ['Camera','CompressedRecorder','CompressedSequence','Frame','FrameState','Point',
            'Recorder','Sequence','decode_frame','FRAME_BYTES','HEIGHT','WIDTH']

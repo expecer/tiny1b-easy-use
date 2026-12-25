@@ -50,11 +50,11 @@ python -m workbench
 
 ```powershell
 # 安装完整桌面工作台（自动拉取 PyQt6）
-pip install "tiny1b_sdk-0.1.1-py3-none-any.whl[gui]"
+pip install "tiny1b_sdk-0.1.2-py3-none-any.whl[gui]"
 tiny1b-workbench
 
 # 仅需纯 Python SDK（无 GUI，仅依赖 NumPy）
-pip install tiny1b_sdk-0.1.1-py3-none-any.whl
+pip install tiny1b_sdk-0.1.2-py3-none-any.whl
 ```
 
 在源码目录仅安装 SDK：`pip install -e .`。

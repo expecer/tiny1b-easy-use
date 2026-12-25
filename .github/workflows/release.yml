@@ -21,10 +21,11 @@ jobs:
           python-version: "3.12"
 
       - name: Install dependencies
+        shell: pwsh
         run: |
+          $PSNativeCommandUseErrorActionPreference = $true
           python -m pip install --upgrade pip
-          pip install -e ".[gui,dev]"
-          pip install "pyinstaller>=6.0"
+          python -m pip install -e ".[gui,dev]" "pyinstaller>=6.0"
 
       - name: Run offline unit tests
         env:
@@ -32,7 +33,7 @@ jobs:
         run: python -m unittest discover -s tests -p "test_*.py" -v
 
       - name: Build Python wheel and sdist
-        run: python -m build --no-isolation
+        run: python -m build
 
       - name: Build standalone Windows portable exe
         run: pyinstaller --clean --noconfirm packaging/tiny1b.spec
