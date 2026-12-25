@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.1.1 (2026-12-25)
+
+### 新增与改进
+- 新增 PyInstaller 打包配置（`packaging/launcher.py`、`packaging/tiny1b.spec`），每次推送 `v*` 标签自动在 GitHub Release 发布免安装 Windows 64 位绿色便携包（`Tiny1B-EasyUse-v*-win64.zip`，内置 Python 与 PyQt6，解压双击即用）。
+- 适配冻结态（`.exe`）运行路径：可写 `logs/`、`capture/`、`captures/` 落在可执行文件同级目录，内置 5 帧示例数据自动加载，MP4 导出改为通过自身 `--export-report` 子进程调用。
+- 新增 `--smoke-test` 离线自检参数并在 Release 工作流中自动验证打包产物。
+- 更新中英双语 README，补充免安装 `.exe` 与 Python 安装两种使用方式说明。
+
 ## v0.1.0 (2026-12-25)
 
 首个开源发布版本，包含独立的 `tiny1b` Python SDK 与银灰桌面热分析工作台（`workbench`）。

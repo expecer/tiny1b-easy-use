@@ -47,7 +47,12 @@ from tiny1b.experimental import ControlSession
 from tiny1b.frames import H, W, deg, matrix, state
 import pyqtgraph as pg
 
-ROOT = Path(__file__).resolve().parent.parent
+# In frozen PyInstaller builds keep writable logs/captures beside the .exe.
+ROOT = (
+    Path(sys.executable).resolve().parent
+    if getattr(sys, 'frozen', False)
+    else Path(__file__).resolve().parent.parent
+)
 
 
 def readback_summary(output):
@@ -277,10 +282,13 @@ class Window(DeviceControls, Q.QMainWindow):
         self.timer.start(15)
         records = sorted((ROOT / 'captures').glob('*_laptop.raw'))
         sample = ROOT / 'tests' / 'fixtures' / 'tiny1b_256x384_yuyv422_5frames.raw'
+        bundled_sample = Path(getattr(sys, '_MEIPASS', ROOT)) / 'tests' / 'fixtures' / 'tiny1b_256x384_yuyv422_5frames.raw'
         if records:
             self.load(records[-1])
         elif sample.exists():
             self.load(sample)
+        elif bundled_sample.exists():
+            self.load(bundled_sample)
         else:
             self.exportBtn.setEnabled(False)
 
@@ -1690,7 +1698,8 @@ class Window(DeviceControls, Q.QMainWindow):
         self.output = self.seq.path.with_name(self.seq.path.stem + stamp)
         self.exportBtn.setEnabled(False)
         self.statusBar().showMessage('正在导出整段录像…')
-        args = ['-m', 'workbench.report', str(self.seq.path), '--output', str(self.output),
+        report_cmd = ['--export-report'] if getattr(sys, 'frozen', False) else ['-m', 'workbench.report']
+        args = [*report_cmd, str(self.seq.path), '--output', str(self.output),
                 '--bounds', *map(str, self.bounds), '--palette', self.pal.currentText()]
         if overlays:
             cfg = {
@@ -1762,6 +1771,11 @@ class Window(DeviceControls, Q.QMainWindow):
 
 def main(argv=None):
     """Launch the Tiny1-B desktop workbench without opening the camera."""
+    raw_args = list(sys.argv[1:] if argv is None else argv)
+    if raw_args and raw_args[0] == '--export-report':
+        from .report import cli as report_cli
+        return report_cli(raw_args[1:])
+
     import argparse
 
     parser = argparse.ArgumentParser(description='Tiny1-B Thermal Workbench')
@@ -1770,12 +1784,24 @@ def main(argv=None):
         action='store_true',
         help='Compatibility flag; USB/IP mode is selectable from the connection menu.',
     )
-    _, qt_args = parser.parse_known_args(argv)
-    app = Q.QApplication([sys.argv[0], *qt_args])
+    parser.add_argument(
+        '--smoke-test',
+        action='store_true',
+        help='Initialize the workbench offline, verify bundled fixture loading, and exit.',
+    )
+    args, qt_args = parser.parse_known_args(raw_args)
+    app = Q.QApplication.instance() or Q.QApplication([sys.argv[0], *qt_args])
     fonts()
     app.setStyle('Fusion')
     app.setStyleSheet(CSS)
     window = Window()
+    if args.smoke_test:
+        window.show()
+        app.processEvents()
+        ok = (window.seq is not None and window.mode.currentData() == '自适应' and window.camera is None)
+        window.close()
+        app.processEvents()
+        return 0 if ok else 2
     window.showMaximized()
     return app.exec()
 

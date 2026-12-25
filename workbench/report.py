@@ -223,23 +223,28 @@ def export(s,path,lo=20.,hi=42.,name='铁红',overlay=None):
     print('frames',written,count,'p50 p95 ms',np.percentile(perf[1:],[50,95]) if len(perf)>1 else '-')
 
 
-if __name__=='__main__':
-    ap=argparse.ArgumentParser()
-    ap.add_argument('raw',type=Path)
-    ap.add_argument('--video',action='store_true')
-    ap.add_argument('--output',type=Path)
-    ap.add_argument('--bounds',nargs=2,type=float,default=[20,42])
-    ap.add_argument('--palette',default='铁红')
-    ap.add_argument('--compare',type=int)
-    ap.add_argument('--overlay-json',type=Path)
-    args=ap.parse_args()
-    app=QApplication(['report','-platform','offscreen'])
+def cli(argv=None) -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument('raw', type=Path)
+    ap.add_argument('--video', action='store_true')
+    ap.add_argument('--output', type=Path)
+    ap.add_argument('--bounds', nargs=2, type=float, default=[20, 42])
+    ap.add_argument('--palette', default='铁红')
+    ap.add_argument('--compare', type=int)
+    ap.add_argument('--overlay-json', type=Path)
+    args = ap.parse_args(argv)
+    app = QApplication.instance() or QApplication(['report', '-platform', 'offscreen'])
     fonts()
-    seq=Sequence(args.raw)
+    seq = Sequence(args.raw)
     if not args.output:
-        analyse(seq,args.raw.with_suffix('.events.csv'))
+        analyse(seq, args.raw.with_suffix('.events.csv'))
     if args.compare:
-        compare(seq,args.compare-1,args.raw.with_suffix('.png'))
+        compare(seq, args.compare - 1, args.raw.with_suffix('.png'))
     if args.video or args.output:
-        ov=json.loads(args.overlay_json.read_text(encoding='utf-8')) if args.overlay_json else None
-        export(seq,args.output or args.raw.with_suffix('.mp4'),*args.bounds,args.palette,overlay=ov)
+        ov = json.loads(args.overlay_json.read_text(encoding='utf-8')) if args.overlay_json else None
+        export(seq, args.output or args.raw.with_suffix('.mp4'), *args.bounds, args.palette, overlay=ov)
+    return 0
+
+
+if __name__ == '__main__':
+    raise SystemExit(cli())

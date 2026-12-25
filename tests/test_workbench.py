@@ -271,5 +271,15 @@ class TestWorkbench(unittest.TestCase):
             finally:
                 w.close()
 
+    def test_main_smoke_test_and_report_cli(self):
+        from workbench.app import main
+        from workbench.report import cli as report_cli
+
+        self.assertTrue(callable(report_cli))
+        repo_root = Path(__file__).resolve().parent.parent
+        with patch('workbench.app.ROOT', repo_root):
+            self.assertEqual(main(['--smoke-test', '-platform', 'offscreen']), 0)
+
+
 if __name__=='__main__':
     unittest.main()

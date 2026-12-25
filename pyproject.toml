@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "tiny1b-sdk"
-version = "0.1.0"
+version = "0.1.1"
 description = "Tiny1-B (0BDA:3901) Python SDK and silver desktop thermal workbench with libusbK/UVC dual-backend capture, lossless .t1b recording, and pure-NumPy multi-frame fusion"
 readme = "README.md"
 license = { text = "MIT" }

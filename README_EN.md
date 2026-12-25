@@ -20,26 +20,45 @@ An easy-to-use Windows thermal viewer and lightweight Python SDK for the InfiRay
 
 ## Setup & Installation
 
-### 1. Python Environment
+### 1. Get & Run the App (Choose Either)
 
-Requires **Windows 10/11** and **[Python 3.10+](https://www.python.org/downloads/)**.
+#### Option A (Recommended for Most Users): Portable Windows `.exe`
+
+No Python or Qt installation required:
+
+1. Download the latest **`Tiny1B-EasyUse-v*-win64.zip`** from [GitHub Releases](https://github.com/expecer/tiny1b-easy-use/releases) (bundles Python and PyQt6).
+2. Extract it to any writable folder (avoid read-only locations like `C:\Program Files` so `logs/` and `capture/` can be saved beside the executable).
+3. Double-click **`Tiny1B-EasyUse.exe`** to launch offline with sample frames.
+
+#### Option B (Developers / SDK Users): Python Install
+
+Requires **Windows 10/11** and **[Python 3.10+](https://www.python.org/downloads/)**. **No separate Qt installation is needed** — installing the `[gui]` extra pulls in `PyQt6` with bundled Qt6 runtime libraries automatically.
 
 ```powershell
 git clone https://github.com/expecer/tiny1b-easy-use.git
 cd tiny1b-easy-use
 
-# Install SDK + desktop workbench
+# Install SDK + desktop workbench (automatically installs PyQt6)
 pip install -e ".[gui]"
 
 # Launch offline (loads sample frames without opening the camera)
 python -m workbench
 ```
 
-You can also double-click `Tiny1B.cmd` (uses `.venv-qt` first, then `.venv`). For the SDK alone (NumPy is the only required dependency):
+You can also double-click `Tiny1B.cmd` (uses `.venv-qt` first, then `.venv`).
+
+Or install directly from the Release `.whl`:
 
 ```powershell
-pip install -e .
+# Full desktop workbench (auto-installs PyQt6)
+pip install "tiny1b_sdk-0.1.1-py3-none-any.whl[gui]"
+tiny1b-workbench
+
+# SDK only (no GUI, NumPy only)
+pip install tiny1b_sdk-0.1.1-py3-none-any.whl
 ```
+
+From source for the SDK alone: `pip install -e .`.
 
 ### 2. Open-Source USB Driver: `libusbK` (Recommended)
 
@@ -95,6 +114,7 @@ tiny1b/          Core Python SDK (NumPy only; UVC, libusbK, usbipd, and .t1b cod
 workbench/       Silver desktop thermal viewer (PyQt6 / PySide6 + pyqtgraph)
 tools/           Standalone CLI utilities for capture, inspection, and gain checks
 examples/        Offline replay and live capture examples
+packaging/       PyInstaller Windows portable build config
 tests/           Offline unit tests with a 5-frame sample fixture (no camera needed)
 docs/            SDK reference, workbench guide, libusbK guide, and hardware notes
 ```

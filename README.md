@@ -20,27 +20,44 @@
 
 ## 环境准备与安装
 
-### 1. 基础环境：Python
+### 1. 获取并运行工作台（二选一）
 
-需要 **Windows 10/11** 与 **[Python 3.10+](https://www.python.org/downloads/)**。
+#### 方式 A（推荐普通用户）：免安装 Windows 绿色版 `.exe`
+
+无需安装 Python 或 Qt：
+
+1. 前往 [GitHub Releases](https://github.com/expecer/tiny1b-easy-use/releases) 下载最新的 **`Tiny1B-EasyUse-v*-win64.zip`**（已内置 Python 与 PyQt6 运行库）。
+2. 解压到任意可写目录（不要放在 `C:\Program Files` 等只读目录，以便保存 `logs/` 与 `capture/`）。
+3. 双击 **`Tiny1B-EasyUse.exe`** 启动（默认离线加载示例帧，不会擅自打开摄像头）。
+
+#### 方式 B（开发者 / SDK 用户）：Python 安装
+
+需要 **Windows 10/11** 与 **[Python 3.10+](https://www.python.org/downloads/)**。**不需要去 Qt 官网手动安装 Qt**——安装 `[gui]` 组时 `pip` 会自动装好 `PyQt6`（自带完整 Qt6 运行库）。
 
 ```powershell
-# 克隆仓库
+# 从源码克隆并安装桌面工作台（含 SDK 与 PyQt6 GUI 依赖）
 git clone https://github.com/expecer/tiny1b-easy-use.git
 cd tiny1b-easy-use
-
-# 安装桌面工作台（含 SDK 与 GUI 依赖）
 pip install -e ".[gui]"
 
 # 启动工作台（默认离线加载示例帧，不会打开摄像头）
 python -m workbench
 ```
 
-也可以直接双击根目录的 `Tiny1B.cmd` 启动（优先使用 `.venv-qt`，其次 `.venv`）。如果只需要 Python SDK（无 GUI，仅依赖 NumPy）：
+也可以直接双击根目录的 `Tiny1B.cmd` 启动（优先使用 `.venv-qt`，其次 `.venv`）。
+
+若从 Release 下载了 `.whl` 安装包：
 
 ```powershell
-pip install -e .
+# 安装完整桌面工作台（自动拉取 PyQt6）
+pip install "tiny1b_sdk-0.1.1-py3-none-any.whl[gui]"
+tiny1b-workbench
+
+# 仅需纯 Python SDK（无 GUI，仅依赖 NumPy）
+pip install tiny1b_sdk-0.1.1-py3-none-any.whl
 ```
+
+在源码目录仅安装 SDK：`pip install -e .`。
 
 ### 2. 安装开源 USB 驱动：`libusbK`（强烈推荐）
 
@@ -97,6 +114,7 @@ tiny1b/          核心 Python SDK（仅依赖 NumPy；含 UVC / libusbK / usbip
 workbench/       银灰桌面热分析工作台（PyQt6 / PySide6 + pyqtgraph）
 tools/           独立的采集、只读检查与增益诊断 CLI
 examples/        SDK 离线回放与实机采集示例
+packaging/       PyInstaller Windows 便携包打包配置
 tests/           离线单元测试（含 5 帧脱敏测试样本，无需连接相机）
 docs/            SDK 手册、工作台说明、libusbK 驱动指南与硬件实测笔记
 ```

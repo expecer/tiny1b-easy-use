@@ -24,14 +24,35 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install -e ".[gui,dev]"
+          pip install "pyinstaller>=6.0"
 
       - name: Run offline unit tests
         env:
           QT_QPA_PLATFORM: offscreen
         run: python -m unittest discover -s tests -p "test_*.py" -v
 
-      - name: Build wheel and sdist
+      - name: Build Python wheel and sdist
         run: python -m build --no-isolation
+
+      - name: Build standalone Windows portable exe
+        run: pyinstaller --clean --noconfirm packaging/tiny1b.spec
+
+      - name: Smoke-test standalone executable
+        shell: pwsh
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: |
+          $p = Start-Process -FilePath "dist\Tiny1B-EasyUse\Tiny1B-EasyUse.exe" -ArgumentList "--smoke-test" -Wait -PassThru -NoNewWindow
+          if ($p.ExitCode -ne 0) {
+            throw "Standalone executable smoke-test failed with exit code $($p.ExitCode)"
+          }
+
+      - name: Package portable Windows zip
+        shell: pwsh
+        run: |
+          Copy-Item README.md, README_EN.md, LICENSE "dist\Tiny1B-EasyUse\"
+          $zipName = "Tiny1B-EasyUse-${{ github.ref_name }}-win64.zip"
+          Compress-Archive -Path "dist\Tiny1B-EasyUse\*" -DestinationPath "dist\$zipName" -Force
 
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
@@ -40,3 +61,4 @@ jobs:
           files: |
             dist/*.whl
             dist/*.tar.gz
+            dist/*.zip
