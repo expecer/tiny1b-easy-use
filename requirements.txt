@@ -1,0 +1,6 @@
+# Full desktop workbench dependencies (Python 3.10+ on Windows)
+# For SDK-only usage without GUI, only numpy>=1.24 is required.
+numpy>=1.24
+PyQt6>=6.6
+pyqtgraph>=0.13
+colorama>=0.4

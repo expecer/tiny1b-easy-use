@@ -1,0 +1,55 @@
+[build-system]
+requires = ["setuptools>=75.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tiny1b-sdk"
+version = "0.1.0"
+description = "Tiny1-B (0BDA:3901) Python SDK and silver desktop thermal workbench with libusbK/UVC dual-backend capture, lossless .t1b recording, and pure-NumPy multi-frame fusion"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [
+    { name = "expecer", email = "149038105+expecer@users.noreply.github.com" },
+]
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24",
+]
+
+[project.urls]
+Homepage = "https://github.com/expecer/tiny1b-easy-use"
+Repository = "https://github.com/expecer/tiny1b-easy-use"
+Issues = "https://github.com/expecer/tiny1b-easy-use/issues"
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: Microsoft :: Windows",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Image Processing",
+]
+
+[project.optional-dependencies]
+gui = [
+    "PyQt6>=6.6",
+    "pyqtgraph>=0.13",
+    "colorama>=0.4",
+]
+dev = [
+    "build>=1.0",
+]
+
+[project.scripts]
+tiny1b-workbench = "workbench.app:main"
+
+[tool.setuptools]
+packages = ["tiny1b", "workbench"]
+include-package-data = false
+
+[tool.setuptools.package-data]
+tiny1b = ["windows_readback.ps1"]

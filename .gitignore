@@ -1,0 +1,32 @@
+# Virtual environments
+.venv/
+.venv-qt/
+venv/
+
+# Python caches & build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+build/
+dist/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local runtime logs, settings, and recordings
+logs/
+capture/
+captures/
+*.ini
+*.mp4
+*.t1b
+*.raw
+!tests/fixtures/*.raw
+
+# Editors & OS metadata
+.vscode/
+.idea/
+Thumbs.db
+Desktop.ini
+.DS_Store
